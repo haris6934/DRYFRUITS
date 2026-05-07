@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQs | MARU DRY FRUITS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="./card picture/three.png" type="image/x-icon" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --green:#035133;
+      --green-dark:#023b26;
+      --cream:#fcf8ed;
+      --sand:#f5efe3;
+      --gold:#c9a96e;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --line:rgba(3,81,51,.12);
+      --shadow:0 18px 45px rgba(0,0,0,.08);
+      --shadow-2:0 10px 25px rgba(0,0,0,.06);
+      --radius:24px;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(201,169,110,.12), transparent 30%),
+        linear-gradient(180deg, #fff 0%, #fffaf2 100%);
+      overflow-x:hidden;
+    }
+
+    img{
+      max-width:100%;
+      height:auto;
+      display:block;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    .faq-topbar{
+      background: var(--green);
+      color:#fff;
+      text-align:center;
+      font-size:12px;
+      letter-spacing:.08em;
+      padding:8px 12px;
+    }
+
+    .faq-navbar{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(14px);
+      border-bottom:1px solid rgba(3,81,51,.08);
+    }
+
+    .faq-navbar .inner{
+      max-width:1200px;
+      margin:auto;
+      padding:16px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+
+    .brand img{
+      width:52px;
+      height:52px;
+      object-fit:contain;
+      border-radius:14px;
+      background:#fff;
+      box-shadow: var(--shadow-2);
+      padding:6px;
+    }
+
+    .brand-text h1{
+      font-family: Georgia, "Times New Roman", serif;
+      font-size:18px;
+      color:var(--green);
+      line-height:1.1;
+      margin:0;
+    }
+
+    .brand-text p{
+      font-size:12px;
+      color:var(--muted);
+      margin:2px 0 0;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:22px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .nav-links a{
+      color:var(--text);
+      font-size:13px;
+      font-weight:600;
+      letter-spacing:.04em;
+      padding:10px 12px;
+      border-radius:999px;
+      transition:.25s ease;
+    }
+
+    .nav-links a:hover{
+      background: rgba(3,81,51,.08);
+      color:var(--green);
+    }
+
+    .nav-links a.active{
+      background: var(--green);
+      color:#fff;
+      box-shadow: 0 10px 22px rgba(3,81,51,.18);
+    }
+
+    .hero{
+      max-width:1200px;
+      margin:0 auto;
+      padding:42px 20px 18px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:24px;
+      align-items:stretch;
+    }
+
+    .hero-card{
+      background: linear-gradient(135deg, rgba(3,81,51,.96), rgba(2,59,38,.94));
+      color:#fff;
+      border-radius: 32px;
+      padding:42px;
+      position:relative;
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      min-height:280px;
+    }
+
+    .hero-card::before,
+    .hero-card::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      background: rgba(255,255,255,.10);
+      filter: blur(2px);
+    }
+
+    .hero-card::before{
+      width:220px;
+      height:220px;
+      top:-80px;
+      right:-60px;
+    }
+
+    .hero-card::after{
+      width:140px;
+      height:140px;
+      bottom:-50px;
+      left:-30px;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:999px;
+      font-size:12px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      background: rgba(255,255,255,.06);
+      margin-bottom:18px;
+    }
+
+    .hero-card h2{
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height:1.02;
+      margin:0 0 16px;
+      max-width:11ch;
+    }
+
+    .hero-card p{
+      max-width:60ch;
+      color: rgba(255,255,255,.84);
+      line-height:1.75;
+      font-size:15px;
+      margin:0 0 24px;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .btn-solid,
+    .btn-ghost{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      border-radius:999px;
+      padding:12px 18px;
+      font-weight:700;
+      font-size:14px;
+      transition:.25s ease;
+      border:1px solid transparent;
+    }
+
+    .btn-solid{
+      background:#fff;
+      color:var(--green);
+      box-shadow:0 10px 22px rgba(0,0,0,.08);
+    }
+
+    .btn-solid:hover{
+      transform:translateY(-2px);
+      color:var(--green-dark);
+    }
+
+    .btn-ghost{
+      border-color: rgba(255,255,255,.18);
+      color:#fff;
+      background: rgba(255,255,255,.06);
+    }
+
+    .btn-ghost:hover{
+      background: rgba(255,255,255,.12);
+      transform:translateY(-2px);
+    }
+
+    .hero-side{
+      background: linear-gradient(180deg, #fff 0%, var(--cream) 100%);
+      border-radius: 32px;
+      padding:28px;
+      box-shadow: var(--shadow-2);
+      border:1px solid rgba(3,81,51,.08);
+      display:grid;
+      gap:14px;
+      align-content:start;
+    }
+
+    .mini-card{
+      background:#fff;
+      border:1px solid rgba(3,81,51,.08);
+      border-radius:22px;
+      padding:18px;
+      box-shadow: 0 8px 22px rgba(0,0,0,.04);
+    }
+
+    .mini-card h3{
+      font-size:14px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--green);
+      margin-bottom:8px;
+    }
+
+    .mini-card p{
+      font-size:14px;
+      line-height:1.7;
+      color:var(--muted);
+      margin:0;
+    }
+
+    .section-wrap{
+      max-width:1200px;
+      margin:0 auto;
+      padding: 10px 20px 44px;
+    }
+
+    .search-box{
+      background: rgba(255,255,255,.92);
+      border:1px solid rgba(3,81,51,.10);
+      border-radius: 22px;
+      padding:18px;
+      box-shadow: var(--shadow-2);
+      margin-top: 10px;
+    }
+
+    .search-box label{
+      display:block;
+      font-weight:700;
+      color:var(--green);
+      font-size:13px;
+      margin-bottom:10px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    .search-box input{
+      width:100%;
+      border:1px solid rgba(3,81,51,.14);
+      border-radius:16px;
+      padding:14px 16px;
+      font-size:15px;
+      outline:none;
+      background:#fff;
+      transition:.2s ease;
+    }
+
+    .search-box input:focus{
+      border-color: rgba(3,81,51,.55);
+      box-shadow: 0 0 0 4px rgba(3,81,51,.08);
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin:18px 0 0;
+    }
+
+    .chip{
+      border:none;
+      background:#fff;
+      border:1px solid rgba(3,81,51,.12);
+      color:var(--green);
+      padding:10px 14px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.25s ease;
+    }
+
+    .chip:hover,
+    .chip.active{
+      background:var(--green);
+      color:#fff;
+      border-color:var(--green);
+      transform:translateY(-1px);
+    }
+
+    .grid{
+      margin-top:22px;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:22px;
+      align-items:start;
+    }
+
+    .sidebar{
+      background: rgba(255,255,255,.92);
+      border:1px solid rgba(3,81,51,.08);
+      border-radius: 28px;
+      padding:18px;
+      box-shadow: var(--shadow-2);
+      position:sticky;
+      top:96px;
+    }
+
+    .sidebar h3{
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--green);
+      font-size:22px;
+      margin-bottom:10px;
+    }
+
+    .sidebar p{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.7;
+      margin-bottom:16px;
+    }
+
+    .support-list{
+      display:grid;
+      gap:10px;
+    }
+
+    .support-item{
+      background: var(--cream);
+      border-radius:18px;
+      padding:14px 15px;
+      border:1px solid rgba(3,81,51,.08);
+    }
+
+    .support-item strong{
+      display:block;
+      color:var(--green);
+      margin-bottom:4px;
+      font-size:13px;
+    }
+
+    .support-item span{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.6;
+    }
+
+    .faq-panel{
+      background: rgba(255,255,255,.92);
+      border:1px solid rgba(3,81,51,.08);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: var(--shadow-2);
+    }
+
+    .faq-panel-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:14px;
+      margin-bottom:16px;
+      flex-wrap:wrap;
+    }
+
+    .faq-panel-head h3{
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      color: var(--green);
+      margin:0;
+    }
+
+    .faq-panel-head p{
+      color:var(--muted);
+      margin:0;
+      font-size:14px;
+      max-width:54ch;
+      line-height:1.7;
+    }
+
+    .faq-list{
+      display:grid;
+      gap:14px;
+    }
+
+    details.faq-item{
+      background:#fff;
+      border:1px solid rgba(3,81,51,.10);
+      border-radius: 22px;
+      box-shadow: 0 8px 22px rgba(0,0,0,.04);
+      overflow:hidden;
+      transition:.25s ease;
+    }
+
+    details.faq-item[open]{
+      border-color: rgba(3,81,51,.22);
+      box-shadow: 0 16px 30px rgba(0,0,0,.07);
+    }
+
+    summary{
+      list-style:none;
+      cursor:pointer;
+      padding:18px 18px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      font-weight:800;
+      font-size:16px;
+      color:#111827;
+    }
+
+    summary::-webkit-details-marker{
+      display:none;
+    }
+
+    summary .q-title{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+    }
+
+    .q-badge{
+      flex:0 0 auto;
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background: rgba(3,81,51,.10);
+      color: var(--green);
+      font-size:14px;
+      margin-top: -2px;
+    }
+
+    .chev{
+      flex:0 0 auto;
+      width:32px;
+      height:32px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background: rgba(3,81,51,.08);
+      color: var(--green);
+      transition:.25s ease;
+      margin-top:-2px;
+    }
+
+    details[open] .chev{
+      transform: rotate(180deg);
+      background: rgba(3,81,51,.14);
+    }
+
+    .answer{
+      padding: 0 18px 18px 66px;
+      color:var(--muted);
+      line-height:1.85;
+      font-size:14px;
+      animation: fadeIn .25s ease;
+    }
+
+    .answer ul{
+      padding-left:18px;
+      margin:10px 0 0;
+    }
+
+    .answer li{
+      margin:6px 0;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0; transform:translateY(-6px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    .callout{
+      margin-top:22px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color:#fff;
+      border-radius: 28px;
+      padding:24px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:18px;
+      flex-wrap:wrap;
+      box-shadow: var(--shadow);
+    }
+
+    .callout h4{
+      font-size:20px;
+      margin:0 0 6px;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .callout p{
+      margin:0;
+      color:rgba(255,255,255,.84);
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    .callout a{
+      background:#fff;
+      color:var(--green);
+      padding:12px 18px;
+      border-radius:999px;
+      font-weight:800;
+      white-space:nowrap;
+      transition:.25s ease;
+    }
+
+    .callout a:hover{
+      transform:translateY(-2px);
+      color:var(--green-dark);
+    }
+
+    .faq-footer{
+      background: var(--green);
+      color:#fff;
+      margin-top: 30px;
+      padding: 34px 20px;
+    }
+
+    .faq-footer .inner{
+      max-width:1200px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .faq-footer p{
+      margin:0;
+      color: rgba(255,255,255,.82);
+      font-size:13px;
+      line-height:1.7;
+    }
+
+    .faq-footer a{
+      color:#fff;
+      font-weight:700;
+    }
+
+    @media (max-width: 992px){
+      .hero,
+      .grid{
+        grid-template-columns:1fr;
+      }
+
+      .sidebar{
+        position:relative;
+        top:auto;
+      }
+
+      .hero-card{
+        min-height:auto;
+      }
+
+      .faq-panel-head h3{
+        font-size:26px;
+      }
+    }
+
+    @media (max-width: 768px){
+      .faq-navbar .inner{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .nav-links{
+        width:100%;
+        justify-content:flex-start;
+        gap:8px;
+      }
+
+      .nav-links a{
+        padding:9px 10px;
+      }
+
+      .hero{
+        padding-top:24px;
+      }
+
+      .hero-card,
+      .hero-side,
+      .search-box,
+      .faq-panel,
+      .sidebar,
+      .callout{
+        border-radius:22px;
+      }
+
+      .hero-card{
+        padding:28px 22px;
+      }
+
+      .hero-card p,
+      .callout p,
+      .faq-panel-head p,
+      .mini-card p,
+      .sidebar p,
+      .answer{
+        font-size:13px;
+      }
+
+      summary{
+        font-size:15px;
+      }
+
+      .answer{
+        padding-left:18px;
+      }
+
+      .q-title{
+        gap:10px;
+      }
+    }
+
+    @media (max-width: 576px){
+      .brand-text h1{
+        font-size:16px;
+      }
+
+      .hero-card h2{
+        max-width:none;
+      }
+
+      .hero-actions{
+        flex-direction:column;
+      }
+
+      .btn-solid,
+      .btn-ghost,
+      .callout a{
+        width:100%;
+      }
+
+      .chips{
+        gap:8px;
+      }
+
+      .chip{
+        width:calc(50% - 4px);
+        text-align:center;
+      }
+
+      .faq-panel{
+        padding:16px;
+      }
+
+      summary{
+        padding:16px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+
+    <div class="navbar-wrapper">
+    <ul class="nav-left">
+      <li class="active"><a href="./index.html">HOME</a></li>
+      <li><a href="./about.html">ABOUT US</a></li>
+      <li><a href="./corporate.html">CORPORATE GIFTING</a></li>
+    </ul>
+    <div class="logo-center">
+      <img src="./baar,com/high off.png" alt="">
+    </div>
+    <ul class="nav-right">
+      <li><a href="./loyalty.html">LOYALTY CARD</a></li>
+      <li><a href="./contact.html">CONTACT US</a></li>
+    </ul>
+  </div>
+  <div class="category-bar">
+    
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">Help Center</div>
+        <h2>Frequently Asked Questions</h2>
+        <p>
+          Find quick answers about ordering, delivery, payments, returns, gifting, and product care.
+          Everything is organized so customers can get help fast and your project looks premium.
+        </p>
+        <div class="hero-actions">
+          <a href="#faq-list" class="btn-solid">Browse FAQs</a>
+          <a href="./contact.html" class="btn-ghost">Talk to Support</a>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <div class="mini-card">
+          <h3>Fast Delivery</h3>
+          <p>We process orders quickly and keep your premium dry fruits fresh and packed with care.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Secure Checkout</h3>
+          <p>Customer data stays protected with safe, trusted checkout flows and clear order confirmation.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Gift Ready</h3>
+          <p>Corporate gifting, custom baskets, and festive packages are handled beautifully for every occasion.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section-wrap">
+      <div class="search-box">
+        <label for="faqSearch">Search FAQs</label>
+        <input id="faqSearch" type="text" placeholder="Type: delivery, payment, returns, gift..." />
+        <div class="chips">
+          <button class="chip active" type="button">All</button>
+          <button class="chip" type="button">Orders</button>
+          <button class="chip" type="button">Delivery</button>
+          <button class="chip" type="button">Payments</button>
+          <button class="chip" type="button">Returns</button>
+          <button class="chip" type="button">Gifting</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <aside class="sidebar">
+          <h3>Need help quickly?</h3>
+          <p>
+            These FAQs cover the most common customer questions. Tap any question to open the answer.
+          </p>
+
+          <div class="support-list">
+            <div class="support-item">
+              <strong>Order help</strong>
+              <span>Track, modify, or confirm your order in just a few steps.</span>
+            </div>
+            <div class="support-item">
+              <strong>Product help</strong>
+              <span>Learn about quality, storage, freshness, and packaging.</span>
+            </div>
+            <div class="support-item">
+              <strong>Gifting help</strong>
+              <span>Perfect for weddings, Ramadan, events, and corporate gifts.</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="faq-panel" id="faq-list">
+          <div class="faq-panel-head">
+            <div>
+              <h3>General Questions</h3>
+              <p>Common answers for customers visiting your dry fruits store online.</p>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>
+                <span class="q-title"><span class="q-badge">01</span> How can I place an order?</span>
+                <span class="chev">⌄</span>
+              </summary>
+              <div class="answer">
+                You can place an order by browsing the products, selecting the items you want, and contacting support through the contact page or checkout flow. For a class project, this page can be presented as your customer support center.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span class="q-title"><span class="q-badge">02</span> Do you offer delivery in Karachi?</span>
+                <span class="chev">⌄</span>
+              </summary>
+              <div class="answer">
+                Yes. Delivery information can be shown clearly here with service areas, timing, and any order conditions.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span class="q-title"><span class="q-badge">03</span> What payment methods are accepted?</span>
+                <span class="chev">⌄</span>
+              </summary>
+              <div class="answer">
+                You can mention cash on delivery, bank transfer, card payment, or any other methods you want to show in your project.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span class="q-title"><span class="q-badge">04</span> How do you keep dry fruits fresh?</span>
+                <span class="chev">⌄</span>
+              </summary>
+              <div class="answer">
+                Keep products sealed, away from heat and moisture. Premium packing and careful storage help maintain freshness and taste.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span class="q-title"><span class="q-badge">05</span> Can I send dry fruits as a gift?</span>
+                <span class="chev">⌄</span>
+              </summary>
+              <div class="answer">
+                Yes, gift boxes, baskets, and custom packaging are ideal for birthdays, festivals, corporate gifting, and special occasions.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span class="q-title"><span class="q-badge">06</span> Do you accept bulk or corporate orders?</span>
+                <span class="chev">⌄</span>
+              </summary>
+              <div class="answer">
+                Yes. Corporate gifting can be highlighted here with custom branding, bulk pricing, and premium packaging options.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span class="q-title"><span class="q-badge">07</span> What is your return policy?</span>
+                <span class="chev">⌄</span>
+              </summary>
+              <div class="answer">
+                Add a simple return policy here for your project. For example: damaged or wrong items can be reported within 24 hours of delivery.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span class="q-title"><span class="q-badge">08</span> How can I contact support?</span>
+                <span class="chev">⌄</span>
+              </summary>
+              <div class="answer">
+                Use the contact page, call the store number, or send an email. Make the contact details easy to find so the site feels complete and professional.
+              </div>
+            </details>
+          </div>
+
+          <div class="callout">
+            <div>
+              <h4>Still need help?</h4>
+              <p>Send us a message through the contact page and our team will guide you.</p>
+            </div>
+            <a href="./contact.html">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+
+
+      <div class="footer-col">
+        <img class="img-col" src="./baar,com/high off.png" alt="">
+      </div>
+
+
+
+      <div class="footer-spin">
+        <h3 class="heading-links">QUICK LINKS</h3>
+        <ul>
+          <li><a href="./privacy.html">Privacy policy</a></li>
+          <li><a href="./shipping-policy.html">Shipping policy</a></li>
+          <li><a href="./faqs.html">FAQs</a></li>
+          <li><a href="./blogs.html">Blogs</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-row">
+        <h3 class="heading-links">CONTACT US</h3>
+        <ul>
+          <li><a href="#"><span><img src="./baar,com/" alt=""></span> info@MARU-DRY-FRUITS.com</a></li>
+          <li><a href="#"><span><img src="./baar,com/phone.png" alt=""></span> 021111266229</a></li>
+          <li><a href="#"> <span><img src="./baar,com/link.png" alt=""></span> Location14-C Lane
+              No-4,<br>Khayaban-e-Shamsheer,<br> Phase-V, Stadium Commercial Area,<br> D.H.A Karachi</a></li>
+          <li><a href="#"><span><img src="./baar,com/link.png" alt=""></span> LocationAirport Branch: Jinnah
+              International |<br> Domestic Lounge</a></li>
+        </ul>
+
+      </div>
+
+
+      <div class="footer-colss">
+        <h3 class="heading-links">DOWNLOAD APP</h3>
+        <a href="https://play.google.com/store/games?device=windows" target="_blank"><img src="./baar,com/play.png" alt=""></a>
+        <a href="https://www.apple.com/app-store/" target="_blank"><img src="./baar,com/store.png" alt=""></a>
+
+       <div class="social">
+          <li><a href="#">FOLLOW US</a></li>
+          <li><a href="https://www.facebook.com/" target="_blank"><img class="white-img" src="./baar,com/f.png" alt=""> <a href="https://www.instagram.com/" target="_blank"><img src="./baar,com/insta.png"
+                alt=""></a></li></a> 
+        </div>
+
+
+        <p>2026 © maru-dry-fruits@.com All Rights Reserved.</p>
+        <p>Powered By: Mimcart.com Logo</p>
+      </div>
+
+
+      <div class="footer-bottom">
+        <p>2026 © maru-dry-fruits@.com All Rights Reserved.</p>
+        <p>Powered By: Mimcart.com Logo</p>
+      </div>
+
+
+
+    </footer>
+
+  <script>
+    const search = document.getElementById("faqSearch");
+    const chips = document.querySelectorAll(".chip");
+    const items = document.querySelectorAll(".faq-item");
+
+    function filterFAQs(query = "", category = "All") {
+      const q = query.trim().toLowerCase();
+
+      items.forEach((item) => {
+        const text = item.innerText.toLowerCase();
+        const matchText = text.includes(q);
+        const matchCategory =
+          category === "All" ||
+          (category === "Orders" && text.includes("order")) ||
+          (category === "Delivery" && text.includes("delivery")) ||
+          (category === "Payments" && text.includes("payment")) ||
+          (category === "Returns" && text.includes("return")) ||
+          (category === "Gifting" && text.includes("gift"));
+
+        item.style.display = matchText && matchCategory ? "block" : "none";
+      });
+    }
+
+    let currentCategory = "All";
+
+    search.addEventListener("input", () => {
+      filterFAQs(search.value, currentCategory);
+    });
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentCategory = chip.textContent.trim();
+        filterFAQs(search.value, currentCategory);
+      });
+    });
+  </script>
+</body>
+</html>

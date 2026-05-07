@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blogs | MARU DRY FRUITS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="./card picture/three.png" type="image/x-icon" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root{
+      --green:#035133;
+      --green-dark:#023b26;
+      --cream:#fcf8ed;
+      --sand:#f0eae6;
+      --gold:#c9a96e;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --card:#fff;
+      --shadow:0 18px 45px rgba(0,0,0,.08);
+      --shadow-2:0 10px 25px rgba(0,0,0,.06);
+      --radius:24px;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: Inter, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(201,169,110,.12), transparent 30%),
+        linear-gradient(180deg,#fff 0%, #fffaf3 100%);
+      overflow-x:hidden;
+    }
+    img{max-width:100%;height:auto;display:block}
+    a{text-decoration:none}
+    .topbar{
+      background:var(--green);
+      color:#fff;
+      text-align:center;
+      font-size:12px;
+      letter-spacing:.08em;
+      padding:8px 12px;
+    }
+    .navwrap{
+      position:sticky;top:0;z-index:1000;
+      background:rgba(255,255,255,.84);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(3,81,51,.08);
+    }
+    .navwrap .inner{
+      max-width:1200px;margin:auto;padding:14px 20px;
+      display:flex;align-items:center;justify-content:space-between;gap:16px
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{
+      width:52px;height:52px;object-fit:contain;border-radius:14px;
+      background:#fff;box-shadow:var(--shadow-2);padding:6px
+    }
+    .brand h1{
+      font-size:18px;line-height:1.1;margin:0;color:var(--green);
+      font-family:Georgia,"Times New Roman",serif
+    }
+    .brand p{font-size:12px;color:var(--muted);margin:2px 0 0}
+    .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+    .links a{
+      color:var(--text);font-size:13px;font-weight:700;padding:10px 12px;border-radius:999px;
+      transition:.25s ease
+    }
+    .links a:hover,.links a.active{background:var(--green);color:#fff}
+    .hero{
+      max-width:1200px;margin:0 auto;padding:36px 20px 10px;
+      display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:stretch
+    }
+    .hero-main{
+      background:linear-gradient(135deg, rgba(3,81,51,.96), rgba(2,59,38,.94));
+      color:#fff;border-radius:32px;padding:42px;box-shadow:var(--shadow);overflow:hidden;position:relative
+    }
+    .hero-main::before,.hero-main::after{
+      content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.10)
+    }
+    .hero-main::before{width:220px;height:220px;top:-70px;right:-60px}
+    .hero-main::after{width:140px;height:140px;bottom:-50px;left:-30px}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);
+      font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px
+    }
+    .hero-main h2{
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(34px,5vw,58px);line-height:1.02;max-width:12ch;margin:0 0 14px
+    }
+    .hero-main p{color:rgba(255,255,255,.84);line-height:1.75;font-size:15px;max-width:60ch;margin:0 0 22px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-solid,.btn-ghost{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      border-radius:999px;padding:12px 18px;font-weight:800;font-size:14px;transition:.25s ease
+    }
+    .btn-solid{background:#fff;color:var(--green)}
+    .btn-solid:hover{transform:translateY(-2px);color:var(--green-dark)}
+    .btn-ghost{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff}
+    .btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+    .hero-side{
+      background:linear-gradient(180deg,#fff 0%, var(--cream) 100%);
+      border-radius:32px;padding:28px;box-shadow:var(--shadow-2);border:1px solid rgba(3,81,51,.08);
+      display:grid;gap:14px;align-content:start
+    }
+    .mini{
+      background:#fff;border:1px solid rgba(3,81,51,.08);border-radius:22px;padding:18px;
+      box-shadow:0 8px 22px rgba(0,0,0,.04)
+    }
+    .mini h3{
+      font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin-bottom:8px
+    }
+    .mini p{font-size:14px;line-height:1.7;color:var(--muted);margin:0}
+    .section-wrap{max-width:1200px;margin:0 auto;padding: 10px 20px 44px}
+    .searchbar{
+      background:rgba(255,255,255,.92);border:1px solid rgba(3,81,51,.10);border-radius:22px;
+      padding:18px;box-shadow:var(--shadow-2)
+    }
+    .searchbar label{
+      display:block;font-weight:800;color:var(--green);font-size:13px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em
+    }
+    .searchbar input{
+      width:100%;border:1px solid rgba(3,81,51,.14);border-radius:16px;padding:14px 16px;
+      font-size:15px;outline:none;transition:.2s ease;background:#fff
+    }
+    .searchbar input:focus{border-color:rgba(3,81,51,.55);box-shadow:0 0 0 4px rgba(3,81,51,.08)}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .chip{
+      border:none;background:#fff;border:1px solid rgba(3,81,51,.12);color:var(--green);
+      padding:10px 14px;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer;transition:.25s ease
+    }
+    .chip.active,.chip:hover{background:var(--green);color:#fff;border-color:var(--green);transform:translateY(-1px)}
+    .layout{margin-top:22px;display:grid;grid-template-columns: 360px 1fr;gap:22px;align-items:start}
+    .sidebar,.content{
+      background:rgba(255,255,255,.92);border:1px solid rgba(3,81,51,.08);border-radius:28px;box-shadow:var(--shadow-2)
+    }
+    .sidebar{position:sticky;top:94px;padding:18px}
+    .sidebar h3{font-family:Georgia,"Times New Roman",serif;color:var(--green);font-size:22px;margin-bottom:10px}
+    .sidebar p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:16px}
+    .sidebar .stat{
+      background:var(--cream);border-radius:18px;padding:14px 15px;border:1px solid rgba(3,81,51,.08);margin-bottom:10px
+    }
+    .sidebar .stat strong{display:block;color:var(--green);margin-bottom:4px;font-size:13px}
+    .sidebar .stat span{color:var(--muted);font-size:13px;line-height:1.6}
+    .content{padding:22px}
+    .content-head{
+      display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:16px
+    }
+    .content-head h3{font-family:Georgia,"Times New Roman",serif;font-size:30px;color:var(--green);margin:0}
+    .content-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.7;max-width:56ch}
+    .featured{
+      display:grid;grid-template-columns:1.05fr .95fr;gap:18px;padding:18px;border-radius:24px;background:linear-gradient(180deg,#fff, var(--cream));border:1px solid rgba(3,81,51,.08);margin-bottom:18px
+    }
+    .featured img{border-radius:18px;object-fit:cover;min-height:100%}
+    .featured .meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+    .badge-soft{
+      display:inline-flex;align-items:center;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800;
+      background:rgba(3,81,51,.08);color:var(--green)
+    }
+    .featured h4{font-size:24px;line-height:1.2;color:#111827;margin:0 0 10px;font-family:Georgia,"Times New Roman",serif}
+    .featured p{color:var(--muted);line-height:1.8;font-size:14px;margin:0 0 14px}
+    .featured a{
+      display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:800
+    }
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .post{
+      border:1px solid rgba(3,81,51,.08);border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.04);transition:.25s ease
+    }
+    .post:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(0,0,0,.09)}
+    .post img{width:100%;height:220px;object-fit:cover}
+    .post .body{padding:16px}
+    .post .body .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+    .post h4{font-size:18px;color:#111827;line-height:1.3;margin:0 0 10px;font-family:Georgia,"Times New Roman",serif}
+    .post p{font-size:14px;color:var(--muted);line-height:1.75;margin:0 0 12px}
+    .post .read{
+      color:var(--green);font-weight:800;display:inline-flex;align-items:center;gap:8px
+    }
+    .newsletter{
+      margin-top:18px;background:linear-gradient(135deg,var(--green),var(--green-dark));color:#fff;border-radius:28px;padding:24px;box-shadow:var(--shadow)
+    }
+    .newsletter h3{font-family:Georgia,"Times New Roman",serif;font-size:24px;margin:0 0 8px}
+    .newsletter p{color:rgba(255,255,255,.82);line-height:1.7;font-size:14px;margin:0 0 14px}
+    .newsletter form{display:flex;gap:10px;flex-wrap:wrap}
+    .newsletter input{
+      flex:1;min-width:220px;border:none;border-radius:999px;padding:12px 16px;outline:none
+    }
+    .newsletter button{
+      border:none;border-radius:999px;background:#fff;color:var(--green);font-weight:900;padding:12px 18px
+    }
+    .footer{
+      background:var(--green);color:#fff;margin-top:30px;padding:34px 20px
+    }
+    .footer .inner{
+      max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center
+    }
+    .footer p{margin:0;color:rgba(255,255,255,.82);font-size:13px;line-height:1.7}
+    .footer a{color:#fff;font-weight:700}
+    @media (max-width: 992px){
+      .hero,.layout,.featured,.grid{grid-template-columns:1fr}
+      .sidebar{position:relative;top:auto}
+      .content-head h3{font-size:26px}
+      .post img{height:210px}
+    }
+    @media (max-width: 768px){
+      .navwrap .inner{flex-direction:column;align-items:flex-start}
+      .links{justify-content:flex-start}
+      .hero{padding-top:24px}
+      .hero-main,.hero-side,.searchbar,.sidebar,.content,.newsletter,.featured{border-radius:22px}
+      .hero-main{padding:28px 22px}
+      .featured h4{font-size:22px}
+      .grid{gap:14px}
+      .post img{height:200px}
+    }
+    @media (max-width: 576px){
+      .brand h1{font-size:16px}
+      .hero-actions,.newsletter form{flex-direction:column}
+      .btn-solid,.btn-ghost,.newsletter button{width:100%}
+      .chip{width:calc(50% - 5px);text-align:center}
+      .content{padding:16px}
+      .post .body{padding:14px}
+    }
+  </style>
+</head>
+<body>
+
+    <div class="navbar-wrapper">
+    <ul class="nav-left">
+      <li class="active"><a href="./index.html">HOME</a></li>
+      <li><a href="./about.html">ABOUT US</a></li>
+      <li><a href="./corporate.html">CORPORATE GIFTING</a></li>
+    </ul>
+    <div class="logo-center">
+      <img src="./baar,com/high off.png" alt="">
+    </div>
+    <ul class="nav-right">
+      <li><a href="./loyalty.html">LOYALTY CARD</a></li>
+      <li><a href="./contact.html">CONTACT US</a></li>
+    </ul>
+  </div>
+  <div class="category-bar">
+    
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-main">
+        <div class="eyebrow">Blog Center</div>
+        <h2>Stories, tips, and premium dry fruit inspiration</h2>
+        <p>
+          Discover useful articles about health benefits, gifting ideas, storage tips, seasonal picks,
+          and smart buying guidance for dry fruits and nuts.
+        </p>
+        <div class="hero-actions">
+          <a href="#blogGrid" class="btn-solid">Explore Blogs</a>
+          <a href="./contact.html" class="btn-ghost">Ask a Question</a>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <div class="mini">
+          <h3>Healthy Eating</h3>
+          <p>Simple blogs about nuts, dates, and everyday nutrition for your audience.</p>
+        </div>
+        <div class="mini">
+          <h3>Gift Ideas</h3>
+          <p>Festive baskets, corporate gifting, and premium boxes that look elegant.</p>
+        </div>
+        <div class="mini">
+          <h3>Storage Tips</h3>
+          <p>Keep quality fresh with practical product care and buying advice.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section-wrap">
+      <div class="searchbar">
+        <label for="searchBlog">Search Blogs</label>
+        <input id="searchBlog" type="text" placeholder="Search: dates, health, gifting, storage..." />
+        <div class="chips">
+          <button class="chip active" type="button" data-cat="All">All</button>
+          <button class="chip" type="button" data-cat="Health">Health</button>
+          <button class="chip" type="button" data-cat="Gifting">Gifting</button>
+          <button class="chip" type="button" data-cat="Storage">Storage</button>
+          <button class="chip" type="button" data-cat="Seasonal">Seasonal</button>
+        </div>
+      </div>
+
+      <div class="layout">
+        <aside class="sidebar">
+          <h3>Why read our blogs?</h3>
+          <p>These articles make your website feel complete, premium, and customer-focused.</p>
+
+          <div class="stat">
+            <strong>Fresh content</strong>
+            <span>Useful information for buyers, gift shoppers, and health-conscious customers.</span>
+          </div>
+          <div class="stat">
+            <strong>Brand authority</strong>
+            <span>Professional blog cards create trust and improve your project presentation.</span>
+          </div>
+          <div class="stat">
+            <strong>Easy browsing</strong>
+            <span>Search and category filters help users find what they need quickly.</span>
+          </div>
+
+          <div class="newsletter">
+            <h3>Newsletter</h3>
+            <p>Collect visitor interest with a clean email signup section.</p>
+            <form onsubmit="return false;">
+              <input type="email" placeholder="Enter your email">
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
+        </aside>
+
+        <div class="content" id="blogGrid">
+          <div class="content-head">
+            <div>
+              <h3>Latest Articles</h3>
+              <p>Beautiful blog layout for your dry fruits brand.</p>
+            </div>
+          </div>
+
+          <div class="featured blog-item" data-category="Health Seasonal">
+            <div>
+              <img src="./picture/one.png" alt="Featured blog">
+            </div>
+            <div>
+              <div class="meta">
+                <span class="badge-soft">Featured</span>
+                <span class="badge-soft">Health</span>
+                <span class="badge-soft">Seasonal</span>
+              </div>
+              <h4>How dry fruits support energy and daily nutrition</h4>
+              <p>
+                Dry fruits are a simple way to add natural energy, fiber, and essential nutrients to your daily routine.
+                This feature story can be used to introduce your product benefits in a professional way.
+              </p>
+              <a href="#"><i class="fa-solid fa-arrow-right-long"></i> Read more</a>
+            </div>
+          </div>
+
+          <div class="grid">
+            <article class="post blog-item" data-category="Gifting">
+              <img src="./loyal card/loyal 1.png" alt="">
+              <div class="body">
+                <div class="meta">
+                  <span class="badge-soft">Gifting</span>
+                  <span class="badge-soft">Corporate</span>
+                </div>
+                <h4>Why dry fruit gift boxes make a premium impression</h4>
+                <p>Elegant packaging and premium assortments make every gift feel thoughtful and high-end.</p>
+                <a class="read" href="#"><i class="fa-solid fa-arrow-right-long"></i> Read article</a>
+              </div>
+            </article>
+
+            <article class="post blog-item" data-category="Storage">
+              <img src="./loyal card/loyal 2.png" alt="">
+              <div class="body">
+                <div class="meta">
+                  <span class="badge-soft">Storage</span>
+                  <span class="badge-soft">Tips</span>
+                </div>
+                <h4>Best ways to store nuts and dates for freshness</h4>
+                <p>Keep products sealed, dry, and cool so the texture and flavor remain at their best.</p>
+                <a class="read" href="#"><i class="fa-solid fa-arrow-right-long"></i> Read article</a>
+              </div>
+            </article>
+
+            <article class="post blog-item" data-category="Health">
+              <img src="./loyal card/loyal 3.png" alt="">
+              <div class="body">
+                <div class="meta">
+                  <span class="badge-soft">Health</span>
+                  <span class="badge-soft">Fiber</span>
+                </div>
+                <h4>Top fiber-rich dried fruits for everyday digestion</h4>
+                <p>Figs, prunes, and apricots can be highlighted for digestion and everyday wellness content.</p>
+                <a class="read" href="#"><i class="fa-solid fa-arrow-right-long"></i> Read article</a>
+              </div>
+            </article>
+
+            <article class="post blog-item" data-category="Seasonal">
+              <img src="./loyal card/loyal 4.png" alt="">
+              <div class="body">
+                <div class="meta">
+                  <span class="badge-soft">Seasonal</span>
+                  <span class="badge-soft">Winter</span>
+                </div>
+                <h4>Winter favorites: warm snacks and energy boosters</h4>
+                <p>Use this section for seasonal recommendations and shopping inspiration.</p>
+                <a class="read" href="#"><i class="fa-solid fa-arrow-right-long"></i> Read article</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+
+
+      <div class="footer-col">
+        <img class="img-col" src="./baar,com/high off.png" alt="">
+      </div>
+
+
+
+      <div class="footer-spin">
+        <h3 class="heading-links">QUICK LINKS</h3>
+        <ul>
+          <li><a href="./privacy.html">Privacy policy</a></li>
+          <li><a href="./shipping-policy.html">Shipping policy</a></li>
+          <li><a href="./faqs.html">FAQs</a></li>
+          <li><a href="./blogs.html">Blogs</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-row">
+        <h3 class="heading-links">CONTACT US</h3>
+        <ul>
+          <li><a href="#"><span><img src="./baar,com/" alt=""></span> info@MARU-DRY-FRUITS.com</a></li>
+          <li><a href="#"><span><img src="./baar,com/phone.png" alt=""></span> 021111266229</a></li>
+          <li><a href="#"> <span><img src="./baar,com/link.png" alt=""></span> Location14-C Lane
+              No-4,<br>Khayaban-e-Shamsheer,<br> Phase-V, Stadium Commercial Area,<br> D.H.A Karachi</a></li>
+          <li><a href="#"><span><img src="./baar,com/link.png" alt=""></span> LocationAirport Branch: Jinnah
+              International |<br> Domestic Lounge</a></li>
+        </ul>
+
+      </div>
+
+
+      <div class="footer-colss">
+        <h3 class="heading-links">DOWNLOAD APP</h3>
+        <a href="https://play.google.com/store/games?device=windows" target="_blank"><img src="./baar,com/play.png" alt=""></a>
+        <a href="https://www.apple.com/app-store/" target="_blank"><img src="./baar,com/store.png" alt=""></a>
+
+        <div class="social">
+          <li><a href="#">FOLLOW US</a></li>
+          <li><a href="https://www.facebook.com/" target="_blank"><img class="white-img" src="./baar,com/f.png" alt=""> <a href="https://www.instagram.com/" target="_blank"><img src="./baar,com/insta.png"
+                alt=""></a></li></a> 
+        </div>
+
+
+        <p>2026 © maru-dry-fruits@.com All Rights Reserved.</p>
+        <p>Powered By: Mimcart.com Logo</p>
+      </div>
+
+
+      <div class="footer-bottom">
+        <p>2026 © maru-dry-fruits@.com All Rights Reserved.</p>
+        <p>Powered By: Mimcart.com Logo</p>
+      </div>
+
+
+
+    </footer>
+
+  <script>
+    const searchBlog = document.getElementById("searchBlog");
+    const chips = document.querySelectorAll(".chip");
+    const posts = document.querySelectorAll(".blog-item");
+
+    function filterBlogs(query = "", category = "All") {
+      const q = query.trim().toLowerCase();
+      posts.forEach((post) => {
+        const text = post.innerText.toLowerCase();
+        const cat = (post.dataset.category || "").toLowerCase();
+        const matchText = text.includes(q);
+        const matchCat = category === "All" ? true : cat.includes(category.toLowerCase());
+        post.style.display = matchText && matchCat ? "" : "none";
+      });
+    }
+
+    let activeCategory = "All";
+
+    searchBlog.addEventListener("input", () => {
+      filterBlogs(searchBlog.value, activeCategory);
+    });
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeCategory = chip.dataset.cat || "All";
+        filterBlogs(searchBlog.value, activeCategory);
+      });
+    });
+  </script>
+</body>
+</html>
